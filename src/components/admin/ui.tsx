@@ -61,7 +61,8 @@ export function Stat({ label, value, hint, tone }: { label: string; value: React
   return (
     <div className="rounded-xl border border-stone-200 bg-white p-4">
       <p className="text-[14px] text-stone-600">{label}</p>
-      <p className={cn('tabular mt-1.5 text-[24px] font-medium tracking-tight', tone === 'warning' && 'text-warning', tone === 'danger' && 'text-danger')}>{value}</p>
+      {/* Eight-digit sums must still fit half a phone's width. */}
+      <p className={cn('tabular mt-1.5 font-medium tracking-tight', String(value).length > 9 ? 'text-[19px] sm:text-[24px]' : 'text-[24px]', tone === 'warning' && 'text-warning', tone === 'danger' && 'text-danger')}>{value}</p>
       {hint && <p className="mt-1 text-[13.5px] text-stone-500">{hint}</p>}
     </div>
   )

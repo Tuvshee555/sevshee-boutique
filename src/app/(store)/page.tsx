@@ -15,7 +15,7 @@ import { getStoreContent } from '@/server/queries/settings'
 
 export const metadata: Metadata = {
   title: { absolute: `${BRAND.name} — ${BRAND.tagline}` },
-  description: 'Даашинз, сүлжмэл, гадуур хувцас, цүнх — эмэгтэйчүүдэд зориулсан бутик. Хэмжээ, өнгө тус бүрийн үлдэгдэл бодит цагт.',
+  description: 'Даашинз, сүлжмэл, гадуур хувцас, цүнх. Эмэгтэйчүүдэд зориулсан бутик. Хэмжээ, өнгө тус бүрийн үлдэгдэл бодит цагт.',
   alternates: { canonical: '/' },
   // Shared links (Messenger, Facebook) show this card; product pages use their own photo.
   openGraph: {
@@ -85,7 +85,7 @@ export default async function HomePage() {
           <div className="pb-4 lg:pb-0">
             <h1 className="display max-w-[13ch] animate-rise text-[44px] sm:text-[64px] xl:text-[80px]">{BRAND.tagline}</h1>
             <p className="mt-5 max-w-md animate-rise text-[16.5px] leading-relaxed text-charcoal [animation-delay:80ms]">
-              Даашинз, сүлжмэл, пиджак, цүнх — улирал бүр цөөн, сайн сонгосон загвар. Хэмжээ, өнгө бүрийн үлдэгдэл бодит цагт харагдана.
+              Даашинз, сүлжмэл, пиджак, цүнх. Улирал бүр цөөн, сайн сонгосон загвар. Хэмжээ, өнгө бүрийн үлдэгдэл бодит цагт харагдана.
             </p>
             <div className="mt-9 animate-rise [animation-delay:160ms]">
               <p className="text-[16px] font-semibold">Дуртай өнгөөрөө сонго</p>
@@ -149,7 +149,7 @@ export default async function HomePage() {
             <div>
               <h2 className="display text-[36px] sm:text-[52px]">Үдшийн гоёл</h2>
               <p className="mt-5 max-w-md text-[17px] leading-relaxed text-white/75">
-                Шинэ жил, хурим, найзуудтайгаа уулзах орой. Гялалзсан даашинз, торгомсог майк, жижиг клатч — бүгд хэмжээ бүрийн бодит үлдэгдэлтэй.
+                Шинэ жил, хурим, найзуудтайгаа уулзах орой. Гялалзсан даашинз, торгомсог майк, жижиг клатч. Бүгд хэмжээ бүрийн бодит үлдэгдэлтэй.
               </p>
             </div>
             {evening.length > 0 && (
@@ -245,7 +245,7 @@ export default async function HomePage() {
             <h2 className="display text-[32px] sm:text-[46px]">Цөөн, гэхдээ сонгосон</h2>
             <div className="prose-store mt-6 text-[17px] leading-relaxed text-charcoal">
               <p>Олон мянган бараанаас хайхын оронд улирал бүр 30 орчим загвар сонгоно: хоорондоо зохицох өнгө, өдөр бүр өмсөхөд таатай даавуу.</p>
-              <p>Хэмжээ бүрийн үлдэгдэл бодит цагт харагдана — «байгаа юу?» гэж асууж хүлээх шаардлагагүй.</p>
+              <p>Хэмжээ бүрийн үлдэгдэл бодит цагт харагдана. Байгаа эсэхийг асууж хүлээх шаардлагагүй.</p>
             </div>
             <Link href="/about" className="link-underline mt-8 inline-flex items-center gap-1.5 text-[16px] font-semibold">
               Бутикийн тухай <ArrowRight className="h-3.5 w-3.5" />

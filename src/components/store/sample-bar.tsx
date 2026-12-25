@@ -8,7 +8,7 @@ const item = 'inline-flex h-11 items-center whitespace-nowrap underline decorati
 export function SampleBar({ offer }: { offer?: string }) {
   return (
     <div className="sample-bar bg-ink text-white">
-      <div className="container-page flex h-11 items-center justify-between gap-x-3 text-[13px] min-[380px]:text-[13.5px] sm:justify-center sm:gap-x-8 sm:text-[15px] lg:justify-end">
+      <div className="container-page flex h-11 items-center justify-between gap-x-2 text-[12.5px] tracking-[-0.02em] max-sm:px-3 min-[380px]:text-[13px] sm:tracking-normal sm:justify-center sm:gap-x-8 sm:text-[15px] lg:justify-end">
         {offer && <p className="mr-auto hidden truncate text-white/80 lg:block">{offer}</p>}
         <span className="whitespace-nowrap text-white/75">Жишээ сайт</span>
         <a href={adminDemoHref()} className={item}>

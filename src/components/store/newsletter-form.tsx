@@ -36,14 +36,14 @@ export function NewsletterForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="И-мэйл хаяг"
-          className="h-11 flex-1 bg-transparent text-[16px] text-white outline-none placeholder:text-white/45"
+          className="h-11 flex-1 bg-transparent text-[16px] text-white outline-none placeholder:text-white/65"
           autoComplete="email"
         />
         <button type="submit" disabled={pending} className="eyebrow px-2 text-white/85 hover:text-white disabled:opacity-50">
           {pending ? '…' : 'Бүртгүүлэх'}
         </button>
       </div>
-      <p className={message ? (message.ok ? 'text-[14.5px] text-white/75' : 'text-[14.5px] text-[#f0a9a0]') : 'text-[14.5px] text-white/45'} role="status">
+      <p className={message ? (message.ok ? 'text-[14.5px] text-white/75' : 'text-[14.5px] text-[#f0a9a0]') : 'text-[14.5px] text-white/65'} role="status">
         {message?.text ?? 'Шинэ цуглуулга, онцгой урилгыг хамгийн түрүүнд.'}
       </p>
     </form>

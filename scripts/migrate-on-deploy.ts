@@ -7,6 +7,8 @@
 // previews without a database) it does nothing.
 import * as t from '../src/server/db/schema'
 import { seed } from '../src/server/seed'
+import { applyTestPrices } from '../src/server/seed/test-prices'
+import { refreshSampleDates } from '../src/server/services/sample-dates'
 import { runMigrations, withDb } from './lib/tasks'
 
 async function main() {
@@ -21,7 +23,8 @@ async function main() {
   // A brand-new store (no products yet) gets the whole demo, sample orders included, so the
   // admin and the bestsellers have data from the first day; later deploys only add what is missing.
   const fresh = await withDb(url, async (db) => (await db.select({ id: t.products.id }).from(t.products).limit(1)).length === 0)
-  const log = await withDb(url, (db) => seed(db, { owner: null, sampleOrders: fresh }))
+  // Then, once per database, the test prices (docs/TEST_SHOP.md), and sample dates moved to today.
+  const log = await withDb(url, async (db) => [...(await seed(db, { owner: null, sampleOrders: fresh })), await applyTestPrices(db), `sample dates: ${(await refreshSampleDates(db)) ? 'moved to today' : 'fresh'}`])
   for (const line of log) console.log(`[seed] ${line}`)
 }
 
