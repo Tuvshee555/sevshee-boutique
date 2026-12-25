@@ -17,7 +17,7 @@ export const FASHION_ALIASES: Alias[] = [
   [/\b(?:pidjak|pijak|pidjek|blazer)\b/gi, 'пиджак'],
   [/\b(?:klatch|klach|clutch)\b/gi, 'клатч'],
   [/\b(?:umd|umdnii|umdni|umdiig|umdee|pants|trousers)\b/gi, 'өмд'],
-  [/\b(?:hurem|huremnii|huremee|jacket)\b/gi, 'хүрэм'],
+  [/\b(?:hurem|huremnii|huremee|jacket|kurtik|kurtka|kurtke|куртик)\b/gi, 'хүрэм'],
   [/\b(?:palito|palto|paltoo|paliti|coat)\b/gi, 'пальто'],
   [/\b(?:puhovik|puhovk|puhavik|puffer)\b/gi, 'пуховик'],
   [/\b(?:jins|jinsen|jinsee|jeans|denim)\b/gi, 'жинс'],
@@ -81,6 +81,8 @@ export const FASHION_ALIASES: Alias[] = [
   [/\b(?:razmeruud|razmeruudiig|razmernuud)\b/gi, 'размерууд'],
   [/\b(?:razmer|razmeer|razmar|razmr|razmeriin|razmertai)\b/gi, 'размер'],
   [/\b(?:bdag|baidag|bdg)\b/gi, 'байдаг'],
+  [/\b(?:bogino|boginohon)\b/gi, 'богино'],
+  [/\b(?:urt)\b/gi, 'урт'],
   [/\b(?:tom|tomdoh|tomdono)\b/gi, 'том'],
   [/\b(?:jijig|jijigdeh|jijigdene)\b/gi, 'жижиг'],
 ]
@@ -216,6 +218,8 @@ export function parseSizes(raw: string, normalized: string): string[] {
   }
   // Waist / shoe / belt sizes: "30 размер", "размер 28", "40 размерын гутал" next to a size word.
   if (hasSizeWord) for (const m of normalized.matchAll(/(?<!\d)(2[6-9]|3\d|4[0-6]|80|85|90|95|100|105|110)(?!\d)/g)) add(m[1])
+  // "Эрэгтэй гутал 43 байгаа юу": a number beside a kind of shoe is a shoe size.
+  else if (/(?:^|\s)(?:гутал|гутл|пүүз|ботинк|туфли|лофер)/u.test(normalized)) for (const m of normalized.matchAll(/(?<![\d,.])(3[4-9]|4[0-6])(?![\d,.]|\s*(?:₮|мянга|k|к|ширхэг|хоног|өдөр|цаг|минут|см|sm|cm))/gu)) add(m[1])
   if (/(?:нэг\s+хэмжээ|one\s+size|ганц\s+хэмжээ)/iu.test(normalized)) add('ONE SIZE')
   return found
 }
@@ -246,7 +250,10 @@ export const GARMENT_GROUPS: { words: string[]; categories: string[] }[] = [
   { words: ['футболк', 'футболка', 'подволк'], categories: ['t-shirts'] },
   { words: ['hoodie', 'худи', 'свитшот'], categories: ['hoodies'] },
   { words: ['свитер', 'кардиган', 'сүлжмэл'], categories: ['knitwear'] },
-  { words: ['хүрэм', 'хүрмийг', 'пальто', 'пуховик', 'хантааз', 'куртка'], categories: ['outerwear'] },
+  { words: ['хүрэм', 'хүрмийг', 'куртка'], categories: ['outerwear'] },
+  { words: ['пальто'], categories: ['outerwear'] },
+  { words: ['пуховик'], categories: ['outerwear'] },
+  { words: ['хантааз'], categories: ['outerwear'] },
   { words: ['малгай', 'кепи', 'бейсболк'], categories: ['accessories'] },
   { words: ['цүнх', 'цүнхний', 'цүнхээ', 'цүнхийг'], categories: ['accessories', 'bags'] },
   { words: ['ороолт', 'ороолтоо', 'ороолтыг'], categories: ['accessories', 'bags'] },
