@@ -33,7 +33,7 @@ export function BodySizeFinder({ chest, waist, hip }: { chest: MeasureRange[]; w
       <div className="grid grid-cols-3 gap-3">
         {FIELDS.map((f) => (
           <label key={f.key} htmlFor={`${id}-${f.key}`} className="block">
-            <span className="block text-[13.5px] font-semibold">{f.label}, см</span>
+            <span className="block text-[16px] font-semibold">{f.label}, см</span>
             <input
               id={`${id}-${f.key}`}
               inputMode="decimal"
@@ -52,17 +52,17 @@ export function BodySizeFinder({ chest, waist, hip }: { chest: MeasureRange[]; w
           { label: 'Өмд, банзал', hit: bottom, href: '/shop' },
         ].map((r) => (
           <div key={r.label} className={`rounded-2xl px-4 py-3 ${r.hit ? 'bg-label' : 'bg-paper-2'}`}>
-            <dt className="text-[13px] text-charcoal">{r.label}</dt>
+            <dt className="text-[15.5px] text-charcoal">{r.label}</dt>
             <dd className="mt-1 font-display text-3xl">{r.hit ? r.hit.size : '—'}</dd>
             {r.hit && (
-              <Link href={`${r.href}?size=${r.hit.size}&stock=1`} className="mt-1 inline-block text-[13px] underline underline-offset-4">
+              <Link href={`${r.href}?size=${r.hit.size}&stock=1`} className="mt-1 inline-block text-[15.5px] underline underline-offset-4">
                 {r.hit.size} хэмжээнд байгаа бараа
               </Link>
             )}
           </div>
         ))}
       </dl>
-      <p className="mt-4 min-h-[1.5rem] text-[13.5px] text-stone-600">
+      <p className="mt-4 min-h-[1.5rem] text-[16px] text-stone-600">
         {!typed
           ? 'Тууз метрээр хэмжээд оруулна уу. Хоёр хэмжээний дунд байвал томыг нь санал болгоно.'
           : !top && !bottom

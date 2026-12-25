@@ -9,16 +9,16 @@ import { EDITORIAL } from '@/lib/editorial'
 
 export const metadata: Metadata = {
   title: 'Бутикийн тухай',
-  description: `${BRAND.name} — эмэгтэйчүүдэд зориулсан зохиомол бутик, ${BRAND.agencyName}-ын портфолио демо.`,
+  description: `${BRAND.name}: эмэгтэйчүүдэд зориулсан зохиомол бутик, ${BRAND.agencyName}-ын хийсэн жишээ дэлгүүр.`,
   alternates: { canonical: '/about' },
 }
 
 const FEATURES = [
-  ['Хэмжээ, өнгө тус бүрийн үлдэгдэл', 'Хувилбар бүр өөрийн SKU, үлдэгдэлтэй. Худалдан авагч зөвхөн байгаа хэмжээгээ авна.'],
-  ['Найдвартай захиалга', 'Үнэ, хүргэлтийн төлбөр, нийт дүнг сервер тооцоолж, барааг гүйлгээний дотор нөөцөлнө — нэг барааг хоёр хүн зэрэг авахгүй.'],
-  ['Удирдлагын самбар', 'Бүтээгдэхүүн, хувилбар, үлдэгдэл, захиалга, харилцагч, тохиргоог нэг дороос.'],
-  ['Худалдааны туслах', 'Сангаас бараа хайж, үнэ, хэмжээ, үлдэгдлийг шалгаж хариулна. Биеийн хэмжээгээр хүснэгтээс хэмжээ олно. Мэдэхгүй зүйлээ зохиохгүй.'],
-  ['QPay-д бэлэн', 'QPay холболт бэлэн. Демо нь бодит мөнгө авахгүй симуляц горимд ажиллана.'],
+  ['Өнгө, хэмжээ бүрийн үлдэгдэл', 'Худалдан авагч зөвхөн байгааг нь сонгоно. Дууссан бол шууд харагдана.'],
+  ['Захиалга андуурагдахгүй', 'Нэг барааг хоёр хүн зэрэг авахгүй. Үнэ, нийт дүнг систем өөрөө тооцно.'],
+  ['Админ', 'Бараа, үнэ, үлдэгдэл, захиалга, худалдан авагч бүгд нэг дор.'],
+  ['Чатбот', 'Үнэ, үлдэгдлийг өдөр шөнөгүй хэлж, захиалга авна.'],
+  ['QPay', 'Банкаа сонгоод шууд төлнө. Төлбөр ормогц захиалга өөрөө баталгаажна.'],
 ]
 
 export default function AboutPage() {
@@ -27,7 +27,7 @@ export default function AboutPage() {
       <section className="container-page grid items-center gap-12 pt-10 sm:pt-14 lg:grid-cols-2">
         <div>
           <h1 className="display text-[40px] sm:text-[60px]">Сэвшээ салхи шиг хөнгөн</h1>
-          <div className="prose-store mt-6 max-w-xl text-[15.5px] leading-relaxed text-charcoal">
+          <div className="prose-store mt-6 max-w-xl text-[17px] leading-relaxed text-charcoal">
             <p>
               {BRAND.name} («сэвшээ» — зөөлөн салхи) бол Улаанбаатарын эмэгтэйчүүдэд зориулсан жижиг бутик. Даашинз, цамц, сүлжмэл, банзал, өмд, гадуур
               хувцас, цүнх — улирал бүр цөөн, хоорондоо зохицох загвар сонгоно.
@@ -43,16 +43,16 @@ export default function AboutPage() {
       <section className="mt-24 bg-ink text-white">
         <div className="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <p className="eyebrow text-label">Портфолио демо</p>
-            <h2 className="display mt-3 text-[32px] sm:text-[44px]">Энэ дэлгүүр бодит биш — систем нь бодит</h2>
-            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/75">
-              {BRAND.name} бол {BRAND.agencyName}-ын бүтээсэн зохиомол бутик. Бүтээгдэхүүн, үнэ, үлдэгдэл, жишээ захиалга бүгд жишээ өгөгдөл бөгөөд
-              бодит худалдаа, төлбөр, хүргэлт хийгдэхгүй. Харин сан, захиалга, үлдэгдэл, удирдлагын самбар, туслах нь жинхэнэ ажилладаг.
+            <p className="eyebrow text-label">Жишээ дэлгүүр</p>
+            <h2 className="display mt-3 text-[32px] sm:text-[44px]">Дэлгүүр нь жишээ, систем нь жинхэнэ</h2>
+            <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-white/75">
+              {BRAND.name} бол {BRAND.agencyName}-ын хийсэн жишээ дэлгүүр. Бараа нь зохиомол тул хүргэгдэхгүй. Харин захиалга, үлдэгдэл, админ,
+              чатбот нь үнэхээр ажилладаг. Өөрөө захиалаад үзээрэй.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <DemoAdminButton next="/admin" label="Удирдлагын самбар үзэх" variant="primary" />
-              <a href={BRAND.portfolioUrl} className={buttonClass('outline', 'md', 'border-white text-white hover:bg-white hover:text-ink')}>
-                {BRAND.agencyName} портфолио <ArrowUpRight className="h-4 w-4" />
+              <DemoAdminButton next="/admin" label="Админыг үзэх" variant="light" />
+              <a href={BRAND.orderUrl} target="_blank" rel="noopener" className={buttonClass('outline', 'lg', 'border-white text-white hover:bg-white hover:text-ink')}>
+                Ийм сайт хийлгэх <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
@@ -60,15 +60,15 @@ export default function AboutPage() {
             {FEATURES.map(([title, text]) => (
               <li key={title} className="bg-ink p-6">
                 <p className="font-medium">{title}</p>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-white/70">{text}</p>
+                <p className="mt-2 text-[16px] leading-relaxed text-white/70">{text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="container-page pt-20 text-[14px] text-stone-600">
-        Зургууд: Burst (Shopify)-ийн арилжааны зориулалтаар чөлөөтэй ашиглах лицензтэй гэрэл зургууд — бодит үйлдвэрлэсэн барааг харуулахгүй.{' '}
+      <section className="container-page pt-20 text-[16px] text-stone-600">
+        Зургууд: Burst (Shopify)-ийн арилжааны зориулалтаар чөлөөтэй ашиглах гэрэл зургууд.{' '}
         <Link href="/credits" className="underline underline-offset-4">
           Эх сурвалж, лицензийн жагсаалт
         </Link>

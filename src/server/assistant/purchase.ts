@@ -20,10 +20,15 @@ import { parseName, parsePhone, parseNumberedChoice } from '@/lib/chat/intents'
 import { reservationPolicy, reservationWindowText } from '@/lib/chat/reservation'
 import { shippingFeeFor } from '@/lib/money'
 import { formatPhone } from '@/lib/phone'
+import { SAMPLE_SHOP_LINE, TEST_PERSON } from '@/lib/test-shop'
 import { PROVINCES, UB_DISTRICTS } from '@/lib/regions'
 import { link, money, variantQuery, type Answer, type Focus } from './answers'
 import type { ToolContext } from './tools'
 import type { Understood } from './understand'
+
+/** One-tap answers for the two questions a chat order asks, so nothing has to be typed. */
+const TEST_CONTACT = `Болд ${TEST_PERSON.phone}`
+const TEST_ADDRESS = `${TEST_PERSON.district} дүүрэг, ${TEST_PERSON.khoroo}-р хороо, 12-р байр, 34 тоот`
 
 export const DRAFT_TTL_MS = 30 * 60 * 1000
 
@@ -207,13 +212,13 @@ function offer(input: PurchaseInput, p: CatalogProduct, d: OrderDraft, events: s
     })
   }
   const subtotal = v.price * d.quantity
-  const standard = input.tc.shipping.find((m) => m.region === 'ub' && m.freeThreshold !== null) ?? input.tc.shipping[0]
+  const standard = input.tc.shipping.find((m) => m.region === 'ub' && !isExpress(m)) ?? input.tc.shipping[0]
   const fee = standard ? shippingFeeFor(subtotal, standard) : 0
   // "Хар M байгаа юу?" while buying: say it is there, with the count, before the offer.
   const lines = [
     input.u.topics.includes('stock') ? `Тийм, ${variantLabel(p, d)}: ${v.stock} ширхэг байна.` : `**${variantLabel(p, d)}**`,
     `${d.quantity} ширхэг × ${money(v.price)} = **${money(subtotal)}**`,
-    standard ? `Хүргэлт: ${standard.name} ${fee === 0 ? 'үнэгүй' : money(fee)}${standard.freeThreshold && fee > 0 ? ` (${money(standard.freeThreshold)}-өөс дээш бол үнэгүй)` : ''}.` : '',
+    standard ? `Хүргэлт: ${standard.name.replace(' — ', ', ')} ${fee === 0 ? 'үнэгүй' : money(fee)}${standard.freeThreshold && fee > 0 ? ` (${money(standard.freeThreshold)}-өөс дээш бол үнэгүй)` : ''}.` : '',
     'Доорх товчоор сагсандаа нэмээд сайтаар захиалж болно.',
     input.tc.settings.chatOrdersEnabled ? 'Эсвэл энд чатаар захиалах бол «энд захиалъя» гэж бичнэ үү.' : '',
   ].filter(Boolean)
@@ -266,7 +271,8 @@ function contactPrompt(input: PurchaseInput, p: CatalogProduct, d: OrderDraft): 
     return { ...offer(input, p, d, []), text: 'Чатаар захиалга одоогоор хаалттай. Доорх товчоор сагсандаа нэмээд сайтаар захиална уу.' }
   }
   return outcome({
-    text: 'За, энд захиалъя. Нэр, утасны дугаараа бичнэ үү (жишээ: Бат 9911 2233).\nДемо дэлгүүр тул зохиомол нэр, дугаар ашиглаарай.',
+    text: `За, энд захиалъя. Нэр, утасны дугаараа бичнэ үү.\n${SAMPLE_SHOP_LINE} Доорх туршилтын нэрийг дарсан ч болно.`,
+    suggestions: [TEST_CONTACT],
     intent: 'chat_order',
     draft: { ...d, step: 'contact', updatedAt: input.now },
     productIds: [p.id],
@@ -295,12 +301,15 @@ export function parseArea(text: string): { region: 'ub' | 'countryside'; area: s
   return null
 }
 
+/** The faster Ulaanbaatar option, told by its code (delivery may be free for both). */
+const isExpress = (m: { code: string }) => m.code.includes('express')
+
 function shippingFor(input: PurchaseInput, region: 'ub' | 'countryside', current?: string): string | undefined {
   const probe = input.u.probe
   const methods = input.tc.shipping
   if (region === 'countryside') return methods.find((m) => m.region === 'countryside')?.code
-  if (/(?:шуурхай|express|тухайн\s+өдөр|өнөөдөр)/iu.test(probe)) return methods.find((m) => m.region === 'ub' && m.freeThreshold === null)?.code ?? current
-  if (/(?:энгийн|standard)/iu.test(probe)) return methods.find((m) => m.region === 'ub' && m.freeThreshold !== null)?.code ?? current
+  if (/(?:шуурхай|express|тухайн\s+өдөр|өнөөдөр)/iu.test(probe)) return methods.find((m) => m.region === 'ub' && isExpress(m))?.code ?? current
+  if (/(?:энгийн|standard)/iu.test(probe)) return methods.find((m) => m.region === 'ub' && !isExpress(m))?.code ?? current
   const keep = methods.find((m) => m.code === current && m.region === region)
   return keep?.code ?? methods.find((m) => m.region === region)?.code
 }
@@ -316,17 +325,18 @@ function priced(input: PurchaseInput, p: CatalogProduct, d: OrderDraft) {
 
 function summary(input: PurchaseInput, p: CatalogProduct, d: OrderDraft): PurchaseOutcome {
   const price = priced(input, p, d)
-  if (!price) return outcome({ text: ADDRESS_PROMPT, intent: 'chat_order', draft: { ...d, step: 'address', updatedAt: input.now } })
+  if (!price) return outcome({ text: ADDRESS_PROMPT, suggestions: [TEST_ADDRESS], intent: 'chat_order', draft: { ...d, step: 'address', updatedAt: input.now } })
   const policy = reservationPolicy(input.tc.settings)
   const lines = [
     '**Захиалгын мэдээлэл:**',
     `- ${variantLabel(p, d)} × ${d.quantity} — ${money(price.subtotal)}`,
-    `- Хүргэлт: ${price.method.name} — ${price.fee === 0 ? 'үнэгүй' : money(price.fee)} (${price.method.eta})`,
+    `- Хүргэлт: ${price.method.name.replace(' — ', ', ')}, ${price.fee === 0 ? 'үнэгүй' : money(price.fee)} (${price.method.eta})`,
     `- **Нийт: ${money(price.total)}**`,
     `- Нэр: ${d.name}`,
     `- Утас: ${formatPhone(d.phone)}`,
     `- Хаяг: ${d.address?.includes(d.district ?? '') ? d.address : `${d.district}, ${d.address}`}`,
-    `- Төлбөр: QPay — демо симуляц, бодит мөнгө шилжихгүй. ${reservationWindowText(policy.minutes)} дотор төлөөгүй бол захиалга цуцлагдаж, бараа чөлөөлөгдөнө.`,
+    `- Төлбөр: QPay, захиалгын хуудсан дээр. ${reservationWindowText(policy.minutes)} дотор төлөөгүй бол захиалга цуцлагдана.`,
+    `- ${SAMPLE_SHOP_LINE}`,
     '',
     'Баталгаажуулах уу? «Тийм» гэж бичнэ үү. Засах бол зөв мэдээллээ бичээрэй, болих бол «Үгүй».',
   ]
@@ -365,7 +375,7 @@ async function create(input: PurchaseInput, p: CatalogProduct, d: OrderDraft): P
       : [
           result.duplicate ? `Энэ захиалга аль хэдийн бүртгэгдсэн: **№${result.number}**.` : `Захиалга бүртгэгдлээ: **№${result.number}**.`,
           `Нийт: **${money(result.total)}** (хүргэлт ${result.shippingFee === 0 ? 'үнэгүй' : money(result.shippingFee)}).`,
-          `Төлбөрөө [захиалгын хуудаснаас](/orders/${result.number}) QPay-ээр хийнэ үү — демо симуляц, бодит мөнгө шилжихгүй.`,
+          `Төлбөрөө [захиалгын хуудаснаас](/orders/${result.number}) хийнэ үү.`,
           `${window} дотор төлөөгүй бол захиалга автоматаар цуцлагдаж, бараа чөлөөлөгдөнө.`,
           'Захиалгынхаа явцыг [Миний захиалга](/orders) хуудаснаас, эсвэл энд дугаараар нь асууж шалгана.',
         ]
@@ -531,7 +541,7 @@ async function continueDraft(input: PurchaseInput, d: OrderDraft): Promise<Purch
       return null
     }
     if (!name) return outcome({ text: 'Нэрээ бас бичнэ үү.', intent: 'chat_order', draft: { ...d, phone, updatedAt: input.now }, productIds: [p.id] })
-    return outcome({ text: ADDRESS_PROMPT, intent: 'chat_order', draft: { ...d, name, phone, step: 'address', updatedAt: input.now }, productIds: [p.id] })
+    return outcome({ text: ADDRESS_PROMPT, suggestions: [TEST_ADDRESS], intent: 'chat_order', draft: { ...d, name, phone, step: 'address', updatedAt: input.now }, productIds: [p.id] })
   }
   if (d.step === 'address') {
     if (u.no) return cancel(input, [p.id])

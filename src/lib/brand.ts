@@ -11,7 +11,7 @@ export const BRAND = {
   tagline: 'Сэвшээ салхи шиг хөнгөн.',
   /** One-line positioning used in metadata. */
   description:
-    'SEVSHEE — Улаанбаатарын эмэгтэйчүүдэд зориулсан даашинз, сүлжмэл, гадуур хувцас, цүнхний зохиомол бутик. Ursgal Digital-ын портфолио демо.',
+    'SEVSHEE — Улаанбаатарын эмэгтэйчүүдэд зориулсан даашинз, сүлжмэл, гадуур хувцас, цүнхний зохиомол бутик. Ursgal Digital-ын хийсэн жишээ дэлгүүр.',
   /** `.example` is a reserved domain (RFC 2606), so this can never reach a real inbox. */
   email: 'hello@sevshee.example',
   /** The demo brand's Facebook Page (an Ursgal Digital demo Page; its Messenger is answered by the shop bot). */
@@ -30,4 +30,4 @@ export const BRAND = {
 
 /** Shown wherever a visitor could mistake the demo for a real shop. */
 export const DEMO_NOTICE =
-  'Энэ бол Ursgal Digital-ын хийсэн жишээ сайт. Брэнд, бүтээгдэхүүн, үнэ, үлдэгдэл бүгд зохиомол, бодит захиалга, төлбөр авахгүй.'
+  'Энэ бол Ursgal Digital-ын хийсэн жишээ сайт. Брэнд, бараа нь зохиомол. Захиалга хүргэгдэхгүй.'

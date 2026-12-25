@@ -14,6 +14,7 @@ function product(name: string, categoryName: string): CatalogProduct {
     material: '',
     fit: null,
     basePrice: 100_000,
+    normalPrice: null,
     minPrice: 100_000,
     maxPrice: 100_000,
     isFeatured: false,

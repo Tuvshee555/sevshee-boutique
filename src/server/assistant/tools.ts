@@ -85,6 +85,8 @@ export interface ProductFacts {
   category: string
   price: number
   maxPrice: number
+  /** Set when `price` is a test price: what the product would normally cost. */
+  normalPrice: number | null
   colors: string[]
   sizes: string[]
   availability: string
@@ -113,6 +115,7 @@ export function productFacts(p: CatalogProduct): ProductFacts {
     category: p.categoryName,
     price: p.minPrice,
     maxPrice: p.maxPrice,
+    normalPrice: p.normalPrice,
     colors: p.colors.map((c) => c.name),
     sizes: p.sizes.map(sizeLabel),
     availability: AVAILABILITY_LABELS[availabilityOf(p)],
@@ -294,6 +297,7 @@ export function allowedAmounts(tc: ToolContext): Set<number> {
     set.add(p.minPrice)
     set.add(p.maxPrice)
     set.add(p.basePrice)
+    if (p.normalPrice) set.add(p.normalPrice)
     for (const v of p.variants) set.add(v.price)
   }
   for (const s of tc.shipping) {

@@ -239,6 +239,9 @@ export function stockAnswer(tc: ToolContext, p: CatalogProduct, u: Understood, f
   }
 }
 
+/** " (туршилтын үнэ, үндсэн үнэ нь 219,000₮)" when the product sells at a test price. */
+const testNote = (tc: ToolContext, p: CatalogProduct) => (p.normalPrice ? ` (туршилтын үнэ, үндсэн үнэ нь ${money(p.normalPrice)})` : '')
+
 /** Price, with per-size prices when larger sizes cost more. */
 export function priceAnswer(tc: ToolContext, p: CatalogProduct, u: Understood, focus: Focus | null | undefined, now: number): Answer {
   const q = variantQuery(p, u, focus)
@@ -246,9 +249,9 @@ export function priceAnswer(tc: ToolContext, p: CatalogProduct, u: Understood, f
   let text: string
   if (q.sizes.length === 1 && active.some((v) => v.size === q.sizes[0])) {
     const v = active.find((x) => x.size === q.sizes[0] && (q.colors.length !== 1 || x.colorId === q.colors[0].id)) ?? active.find((x) => x.size === q.sizes[0])!
-    text = `${quote(p)} — ${sizeLabel(v.size)} хэмжээ: **${money(v.price)}**.`
+    text = `${quote(p)} — ${sizeLabel(v.size)} хэмжээ: **${money(v.price)}**${testNote(tc, p)}.`
   } else if (p.minPrice === p.maxPrice) {
-    text = `${quote(p)} — **${money(p.minPrice)}**.`
+    text = `${quote(p)} — **${money(p.minPrice)}**${testNote(tc, p)}.`
   } else {
     const byPrice = new Map<number, string[]>()
     for (const v of active) {
@@ -492,13 +495,14 @@ function shippingLines(tc: ToolContext, withEta: boolean): string[] {
   return tc.shipping.map((m) => {
     const fee = m.fee === 0 ? 'үнэгүй' : money(m.fee)
     const free = m.freeThreshold ? ` (${money(m.freeThreshold)}-өөс дээш захиалгад үнэгүй)` : ''
-    return withEta ? `- **${m.name}** — ${m.eta}; ${fee}${free}` : `- **${m.name}** — ${fee}${free}, ${m.eta}`
+    const name = m.name.replace(' — ', ', ')
+    return withEta ? `- **${name}**: ${m.eta}; ${fee}${free}` : `- **${name}**: ${fee}${free}, ${m.eta}`
   })
 }
 
 export function policyAnswer(tc: ToolContext, topic: PolicyTopic): Answer {
   const base = { productIds: [] as string[], actions: [] as ChatAction[], events: [`policy:${topic}`] }
-  const demo = (key: 'delivery' | 'payment' | 'returns') => paragraphs(tc.policies[key].body).find((p) => p.startsWith('Демо')) ?? ''
+  const demo = (key: 'delivery' | 'payment' | 'returns') => paragraphs(tc.policies[key].body).find((p) => /^(?:Демо|Жишээ)/.test(p)) ?? ''
   switch (topic) {
     case 'delivery_time':
       return {
@@ -566,13 +570,13 @@ export function policyAnswer(tc: ToolContext, topic: PolicyTopic): Answer {
     case 'contact':
       return {
         ...base,
-        text: `Энэ бол портфолио демо дэлгүүр тул бодит утас, хаяг, дэлгүүр байхгүй. Жишээ холбоо барих хаяг: **${tc.info.contactEmail}** (${tc.info.contactHours}). Хүн хэрэгтэй бол «ажилтантай холбогдох» гэж бичээрэй — яриаг ажилтанд шилжүүлнэ.`,
+        text: `Энэ бол жишээ дэлгүүр тул жинхэнэ утас, хаяг, салбар байхгүй. Жишээ и-мэйл: **${tc.info.contactEmail}** (${tc.info.contactHours}). Хүн хэрэгтэй бол «ажилтантай холбогдох» гэж бичээрэй — яриаг ажилтанд шилжүүлнэ.`,
         suggestions: ['Ажилтантай холбогдох', 'Хүргэлт хэд хоног вэ?'],
       }
     case 'about':
       return {
         ...base,
-        text: `${tc.info.storeName} бол Ursgal Digital-ын портфолиод зориулсан зохиомол ${STORE_VOICE.kindMn} — бүртгэлтэй компани биш. Бараа, үнэ, үлдэгдэл нь жишээ өгөгдөл боловч дэлгүүрийн сан, захиалга, үлдэгдлийн систем бодитоор ажилладаг. Төлбөр симуляц, мөнгө шилжихгүй.`,
+        text: `${tc.info.storeName} бол Ursgal Digital-ын хийсэн жишээ ${STORE_VOICE.kindMn}, жинхэнэ компани биш. Бараа, үнэ нь зохиомол ч захиалга, үлдэгдэл, админ нь үнэхээр ажилладаг. Туршилтын үнээр захиалаад үзээрэй.`,
         suggestions: ['Ямар бараа байна?', 'Яаж захиалах вэ?'],
       }
   }
