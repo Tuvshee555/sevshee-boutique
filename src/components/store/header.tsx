@@ -32,7 +32,7 @@ export async function Header() {
   // (position: fixed, rendered inside it) are cut to. z-50 keeps them over the checkout bar.
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-paper">
-      <div className="container-page grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="container-page grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
         <div className="flex items-center gap-1">
           <MobileMenu categories={nav.categories} collections={nav.collections} />
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Үндсэн цэс">
