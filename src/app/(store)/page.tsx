@@ -76,35 +76,23 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: colour is the way in */}
-      <section className="container-page pt-4 sm:pt-6">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-bone sm:aspect-[5/4] lg:aspect-[4/5]">
-            <Image src={EDITORIAL.hero.src} alt={EDITORIAL.hero.alt} fill preload sizes="(min-width: 1024px) 48vw, (min-width: 640px) 100vw, 70vw" className="object-cover" />
+      {/* Hero: one large picture, the headline and the two ways in */}
+      <section className="lg:container-page lg:pt-6">
+        <div className="relative grid overflow-hidden bg-bone lg:grid-cols-[1fr_0.82fr] lg:rounded-[32px]">
+          <div className="relative aspect-[4/5] sm:aspect-[5/4] lg:order-2 lg:aspect-auto lg:min-h-[640px]">
+            <Image src={EDITORIAL.hero.src} alt={EDITORIAL.hero.alt} fill preload sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover object-[center_30%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/25 to-transparent lg:hidden" />
           </div>
-          <div className="pb-4 lg:pb-0">
+          <div className="absolute inset-x-0 bottom-0 p-5 pb-6 text-white sm:p-8 lg:static lg:flex lg:flex-col lg:justify-center lg:p-16 lg:text-ink">
             <h1 className="display max-w-[13ch] animate-rise text-[44px] sm:text-[64px] xl:text-[80px]">{BRAND.tagline}</h1>
-            <p className="mt-5 max-w-md animate-rise text-[16.5px] leading-relaxed text-charcoal [animation-delay:80ms]">
+            <p className="mt-6 hidden max-w-md animate-rise text-[17px] leading-relaxed text-charcoal [animation-delay:80ms] lg:block">
               Даашинз, сүлжмэл, пиджак, цүнх. Улирал бүр цөөн, сайн сонгосон загвар. Хэмжээ, өнгө бүрийн үлдэгдэл бодит цагт харагдана.
             </p>
-            <div className="mt-9 animate-rise [animation-delay:160ms]">
-              <p className="text-[16px] font-semibold">Дуртай өнгөөрөө сонго</p>
-              <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-5" aria-label="Өнгөөр үзэх">
-                {families.map(({ family, count }) => (
-                  <li key={family}>
-                    <Link href={`/shop?color=${family}&stock=1`} className="flex w-14 flex-col items-center gap-2 text-center" aria-label={`${COLOR_FAMILIES[family].label} өнгийн бараа (${count})`}>
-                      <span className="swatch" style={{ background: COLOR_FAMILIES[family].hex }} />
-                      <span className="text-[15px] leading-tight">{COLOR_FAMILIES[family].label}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-10 flex animate-rise flex-wrap gap-3 [animation-delay:240ms]">
-              <Link href="/collections/new" className={buttonClass('primary', 'lg')}>
+            <div className="mt-5 flex animate-rise flex-wrap gap-2.5 [animation-delay:160ms] sm:gap-3 lg:mt-10">
+              <Link href="/collections/new" className={buttonClass('primary', 'lg', 'max-sm:flex-1 max-sm:px-3!')}>
                 Шинэ ирэлт үзэх
               </Link>
-              <Link href="/shop" className={buttonClass('outline', 'lg')}>
+              <Link href="/shop" className={buttonClass('light', 'lg', 'max-sm:flex-1 max-sm:px-3! lg:border lg:border-stone-300')}>
                 Бүх бараа
               </Link>
             </div>
@@ -112,32 +100,40 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Categories */}
-      {categories.length > 0 && (
-        <section className="container-page pt-14">
-          <ul className="flex flex-wrap gap-2.5" aria-label="Ангилал">
+      {/* New arrivals */}
+      {newArrivals.length > 0 && (
+        <section className="container-page pt-12 sm:pt-16">
+          <SectionHeading title="Шинэ ирэлт" href="/collections/new" />
+          <ProductRow products={newArrivals} />
+        </section>
+      )}
+
+      {/* Colours and categories: colour is a way in */}
+      <section className="container-page pt-16 sm:pt-20">
+        <h2 className="display text-[30px] sm:text-[42px]">Дуртай өнгөөрөө сонго</h2>
+        <ul className="mt-6 grid grid-cols-4 gap-y-5 sm:flex sm:flex-wrap sm:gap-x-5" aria-label="Өнгөөр үзэх">
+          {families.map(({ family, count }) => (
+            <li key={family}>
+              <Link href={`/shop?color=${family}&stock=1`} className="flex min-w-14 flex-col items-center gap-2 text-center" aria-label={`${COLOR_FAMILIES[family].label} өнгийн бараа (${count})`}>
+                <span className="swatch" style={{ background: COLOR_FAMILIES[family].hex }} />
+                <span className="text-[15px] leading-tight">{COLOR_FAMILIES[family].label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {categories.length > 0 && (
+          <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Ангилал">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link
-                  href={`/shop/${c.slug}`}
-                  className="inline-flex items-baseline gap-2 rounded-full border border-stone-300 bg-white px-5 py-2.5 text-[16.5px] transition hover:border-ink"
-                >
+                <Link href={`/shop/${c.slug}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-stone-300 bg-white px-5 text-[16.5px] transition hover:border-ink">
                   {c.name}
                   <span className="text-[15px] text-stone-600">{c.count}</span>
                 </Link>
               </li>
             ))}
           </ul>
-        </section>
-      )}
-
-      {/* New arrivals */}
-      {newArrivals.length > 0 && (
-        <section className="container-page pt-16">
-          <SectionHeading title="Шинэ ирэлт" href="/collections/new" />
-          <ProductRow products={newArrivals} />
-        </section>
-      )}
+        )}
+      </section>
 
       {/* Evening */}
       <section className="container-page pt-24">
