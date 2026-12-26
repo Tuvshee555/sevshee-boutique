@@ -39,6 +39,7 @@ import {
   type Focus,
 } from './answers'
 import { askedLength, commonAnswer, sizesOf, tagWords, waterAnswer } from './common'
+import { withDoor, type AskDoor } from './door'
 import type { AiResult } from './llm'
 import { memoryNote } from './llm'
 import { pickCandidate, purchaseTurn, readDraft, type AddToCart, type OrderDraft, type PlaceChatOrder } from './purchase'
@@ -84,6 +85,8 @@ export interface TurnInput {
   randomId: () => string
   /** Null when AI is unavailable (no key, owner turned it off, budget spent). */
   askAi: ((args: { memory: string; history: { role: 'user' | 'assistant'; content: string }[] }) => Promise<AiResult>) | null
+  /** Ursgal Digital's answer door for what the rules do not know (door.ts); null or unset where unused. */
+  askDoor?: AskDoor | null
   placeOrder: PlaceChatOrder | null
   addToCart: AddToCart | null
   lookupOrder: (number: string, phone: string) => Promise<OrderStatusView | null>
@@ -122,6 +125,10 @@ function orderLine(o: OrderStatusView): string {
 }
 
 export async function runTurn(input: TurnInput): Promise<TurnOutput> {
+  return withDoor(input, await rulesTurn(input))
+}
+
+async function rulesTurn(input: TurnInput): Promise<TurnOutput> {
   const { tc, now } = input
   const u = understand(input.text)
   const catalog = tc.catalog
