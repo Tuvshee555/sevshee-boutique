@@ -2,6 +2,9 @@
 
 import Link from 'next/link'
 import { useId, useState } from 'react'
+import { AGENCY_TEL } from '@/components/store/shop-contact'
+import { BRAND } from '@/lib/brand'
+import { formatPhone } from '@/lib/phone'
 import { sizeForMeasure, type MeasureRange } from '@/lib/size-chart'
 
 type Field = 'chest' | 'waist' | 'hip'
@@ -66,7 +69,7 @@ export function BodySizeFinder({ chest, waist, hip }: { chest: MeasureRange[]; w
         {!typed
           ? 'Тууз метрээр хэмжээд оруулна уу. Хоёр хэмжээний дунд байвал томыг нь санал болгоно.'
           : !top && !bottom
-            ? 'Энэ хэмжээ манай хүснэгтэд алга. Туслахаас асуугаарай — загвараар нь зөвлөнө.'
+            ? <>Энэ хэмжээ манай хүснэгтэд алга. <a href={AGENCY_TEL} className="whitespace-nowrap underline underline-offset-4">{formatPhone(BRAND.agencyPhone)}</a> дугаарт залгаж асуугаарай — загвараар нь зөвлөнө.</>
             : 'Загвар бүрийн хэлбэр («Чөлөөтэй», «Биед таарсан») барааны хуудсанд бий.'}
       </p>
     </div>

@@ -1,14 +1,16 @@
-import { ArrowRight, Gift, MessageCircle, Repeat2 } from 'lucide-react'
+import { ArrowRight, Gift, Phone, Repeat2 } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { BodySizeFinder } from '@/components/store/body-size-finder'
 import { ProductCard } from '@/components/store/product-card'
+import { AGENCY_TEL } from '@/components/store/shop-contact'
 import { buttonClass } from '@/components/ui/button'
 import { BRAND } from '@/lib/brand'
 import { COLOR_FAMILIES, colorFamily, type CatalogProduct, type ColorFamily } from '@/lib/catalog-filter'
 import { EDITORIAL } from '@/lib/editorial'
 import { formatMoney } from '@/lib/money'
+import { formatPhone } from '@/lib/phone'
 import { measureRanges } from '@/lib/size-chart'
 import { getBestsellerIds, getCatalog, getNavigation } from '@/server/queries/catalog'
 import { getStoreContent } from '@/server/queries/settings'
@@ -225,8 +227,8 @@ export default async function HomePage() {
             {freeFrom ? `Улаанбаатарт ${formatMoney(freeFrom)}-өөс дээш үнэгүй хүргэлт, бэлгийн боодолтой` : 'Бэлгийн боодолтой хүргэлт'}
           </li>
           <li className="flex items-start gap-3 rounded-2xl bg-white p-5">
-            <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.6} />
-            Чатбот үнэ, хэмжээ, үлдэгдлийг шууд хэлнэ
+            <Phone className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.6} />
+            <span>Асуух бол залгаарай: <a href={AGENCY_TEL} className="whitespace-nowrap underline underline-offset-4">{formatPhone(BRAND.agencyPhone)}</a></span>
           </li>
         </ul>
       </section>
